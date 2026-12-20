@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Seite nicht gefunden | Andrea Lüdtke</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    /* Gross-/Kleinschreibung in der URL ignorieren:
+       /zurueck-zu-dir leitet auf /Zurueck-zu-dir weiter. */
+    (function () {
+      var routes = {
+        '/zurueck-zu-dir': '/Zurueck-zu-dir',
+        '/zurueck-zu-dir.html': '/Zurueck-zu-dir'
+      };
+      var path = location.pathname.replace(/\/+$/, '');
+      var target = routes[path.toLowerCase()];
+      if (target && path !== target) {
+        location.replace(target + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;background:var(--clr-ivory)">
+    <div style="max-width:520px">
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--clr-forest);margin-bottom:1rem">Diese Seite gibt es nicht.</h1>
+      <p style="color:var(--clr-text-mid);margin-bottom:2rem">Vielleicht hat sich beim Link ein Tippfehler eingeschlichen. Von der Startseite aus findest du alles Weitere.</p>
+      <a href="/" class="kk-cta-primary">ZUR STARTSEITE</a>
+    </div>
+  </main>
+</body>
+</html>
